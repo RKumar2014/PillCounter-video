@@ -1,0 +1,78 @@
+/* App_Additions.css */
+/* Add these styles to your existing App.css */
+
+/* Back button styling */
+.back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.back-button:hover {
+  background: white;
+  transform: translateX(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.back-button:active {
+  transform: scale(0.98);
+}
+
+.back-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Adjust header when back button is present */
+.app-header {
+  position: relative;
+  padding-top: 60px; /* Make room for back button */
+}
+
+/* Screen transition animations */
+.app,
+.simple-home-page {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile adjustments for back button */
+@media (max-width: 480px) {
+  .back-button {
+    top: 15px;
+    left: 15px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Dark mode support for back button */
+@media (prefers-color-scheme: dark) {
+  .back-button {
+    background: rgba(42, 42, 42, 0.9);
+    color: #e0e0e0;
+  }
+  
+  .back-button:hover {
+    background: #2a2a2a;
+  }
+}

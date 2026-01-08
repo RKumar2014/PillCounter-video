@@ -1,0 +1,9 @@
+{
+    "name": "pillcounter-reesh",
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "/index.html"
+        }
+    ]
+}

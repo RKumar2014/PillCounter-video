@@ -1,0 +1,550 @@
+/* App.css */
+/* Main application styles optimized for iPhone */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.app {
+    height: 100vh;
+    height: 100dvh;
+    /* Dynamic viewport height for iOS */
+    overflow: hidden;
+}
+
+/* Prevent iOS Safari bounce scroll */
+body {
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Capture Screen */
+.capture-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #ffffff;
+}
+
+/* Header */
+.app-header {
+    flex-shrink: 0;
+    padding: max(env(safe-area-inset-top), 20px) 20px 20px 20px;
+    text-align: center;
+    color: #000000;
+}
+
+.app-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.title-icon {
+    font-size: 36px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.app-subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+/* Main Content */
+.capture-content {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Error Message */
+.error-message {
+    background: white;
+    border-left: 4px solid #f44336;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.error-icon {
+    font-size: 32px;
+    text-align: center;
+}
+
+.error-text {
+    color: #333;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.error-dismiss {
+    align-self: center;
+    padding: 10px 24px;
+    background: #f44336;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.error-dismiss:active {
+    transform: scale(0.95);
+}
+
+/* Capture Options */
+.capture-options {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+
+.capture-option {
+    width: 85%;
+    max-width: 400px;
+}
+
+.capture-button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 24px;
+    background: #d4f4e8;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+    color: #333;
+    border: none;
+}
+
+.capture-button:active:not(.disabled) {
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.capture-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.capture-button.camera {
+    background: #d4f4e8;
+    color: #333;
+    border: none;
+}
+
+.capture-button.video {
+    background: #d4f4e8;
+    color: #333;
+    border: none;
+}
+
+.capture-button.upload {
+    background: #d4f4e8;
+    color: #333;
+    border: none;
+}
+
+.button-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.button-label {
+    font-size: 14px;
+    font-weight: 600;
+    flex: 1;
+    text-align: left;
+}
+
+.button-hint {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #333;
+    font-weight: 500;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Tips Section - HIDDEN */
+.tips-section {
+    display: none;
+}
+
+/* Footer */
+.app-footer {
+    flex-shrink: 0;
+    padding: 16px 20px;
+    padding-bottom: max(env(safe-area-inset-bottom), 16px);
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    background: transparent;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+.loading-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 85%;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 24px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #00d9a3;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-message {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00d9a3 0%, #00b894 100%);
+    transition: width 0.3s ease;
+    border-radius: 4px;
+}
+
+.progress-percent {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 375px) {
+    .app-title {
+        font-size: 28px;
+    }
+
+    .app-subtitle {
+        font-size: 14px;
+    }
+
+    .capture-button {
+        padding: 24px 20px;
+    }
+
+    .button-icon {
+        font-size: 40px;
+    }
+
+    .button-label {
+        font-size: 18px;
+    }
+}
+
+/* Landscape mode */
+@media (orientation: landscape) and (max-height: 500px) {
+    .capture-content {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .capture-options {
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .capture-option {
+        flex: 1;
+    }
+
+    .divider {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .divider::before,
+    .divider::after {
+        width: 1px;
+        height: 40px;
+    }
+
+    .tips-section {
+        width: 100%;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .title-icon,
+    .loading-spinner,
+    .capture-button,
+    .error-message {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .capture-button.upload {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .capture-button {
+        border: 3px solid currentColor;
+    }
+}
+
+/* Touch target optimization for iOS */
+button,
+label {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+/* App_Additions.css */
+/* Add these styles to your existing App.css */
+
+/* Back button styling */
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.back-button:hover {
+    background: white;
+    transform: translateX(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.back-button:active {
+    transform: scale(0.98);
+}
+
+.back-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Adjust header when back button is present */
+.app-header {
+    position: relative;
+    padding-top: 60px;
+    /* Make room for back button */
+}
+
+/* Screen transition animations */
+.app,
+.simple-home-page {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Mobile adjustments for back button */
+@media (max-width: 480px) {
+    .back-button {
+        top: 15px;
+        left: 15px;
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}
+
+/* Dark mode support for back button */
+@media (prefers-color-scheme: dark) {
+    .back-button {
+        background: rgba(42, 42, 42, 0.9);
+        color: #e0e0e0;
+    }
+
+    .back-button:hover {
+        background: #2a2a2a;
+    }
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    padding-bottom: max(env(safe-area-inset-bottom), 8px);
+    box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-item.active {
+    color: #00d9a3;
+}
+
+.nav-item:active {
+    transform: scale(0.95);
+}
+
+.nav-icon {
+    font-size: 20px;
+}
+
+.nav-label {
+    font-size: 10px;
+    font-weight: 500;
+}

@@ -1,0 +1,16 @@
+# Ignore Python backend and large files
+Mydata/
+venv/
+*.pt
+*.pth
+*.onnx
+
+# Node modules (Vercel will install fresh)
+node_modules/
+
+# Local development files
+.git/
+.env
+.env.local
+*.log
+

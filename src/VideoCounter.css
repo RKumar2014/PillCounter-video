@@ -1,0 +1,386 @@
+.video-counter {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #ffffff;
+}
+
+.video-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    color: #000;
+    position: relative;
+}
+
+.back-btn-small {
+    background: #d4f4e8;
+    border: none;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.back-btn-small:hover {
+    background: #c0ead8;
+}
+
+.header-pill-count-big {
+    background: #d4f4e8;
+    backdrop-filter: blur(10px);
+    padding: 12px 25px;
+    border-radius: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 2px solid #00d9a3;
+}
+
+.header-count-number-big {
+    font-size: 42px;
+    font-weight: bold;
+    color: #00d9a3;
+}
+
+.header-count-label {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.frozen-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.countdown-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 15;
+}
+
+.countdown-number {
+    font-size: 120px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    animation: countdown-pulse 1s ease-in-out;
+}
+
+@keyframes countdown-pulse {
+    0% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+}
+
+.count-again-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: #667eea;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.count-again-btn:hover {
+    transform: translateX(-50%) scale(1.05);
+}
+
+.error-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 20;
+}
+
+.error-message {
+    color: #ff6b6b;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.try-again-btn {
+    background: white;
+    color: #667eea;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+.video-container {
+    flex: 1;
+    position: relative;
+    margin: 0 20px 20px 20px;
+    margin-bottom: max(80px, calc(env(safe-area-inset-bottom) + 80px));
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    max-height: calc(100vh - 180px);
+    /* Reserve space for header and bottom nav */
+}
+
+.video-stream,
+.captured-frame {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Changed from cover to show full frame */
+}
+
+.overlay-canvas,
+.detection-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Circular Start/Stop Toggle Button - Left Side */
+.circular-toggle-btn {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.circular-toggle-btn.start {
+    background: #d4f4e8;
+    color: #333;
+}
+
+.circular-toggle-btn.start:hover {
+    background: #c0ead8;
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.circular-toggle-btn.stop {
+    background: rgba(255, 68, 68, 0.9);
+    color: white;
+}
+
+.circular-toggle-btn.stop:hover {
+    background: rgba(255, 50, 50, 1);
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 68, 68, 0.4);
+}
+
+.circular-toggle-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.circular-toggle-btn:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.95);
+}
+
+/* Stop button - center in header */
+.stop-button-bottom-left {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 68, 68, 0.9);
+    border: none;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.stop-button-bottom-left:hover {
+    background: rgba(255, 50, 50, 1);
+}
+
+/* Counting indicator - not used in original */
+.counting-indicator-bottom-right {
+    display: none;
+}
+
+@keyframes pulse-green {
+
+    0%,
+    100% {
+        background: #d4f4e8;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    50% {
+        background: #c0ead8;
+        box-shadow: 0 2px 12px rgba(0, 217, 163, 0.3);
+    }
+}
+
+.count-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.count-badge {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 20px 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.count-number {
+    display: block;
+    font-size: 48px;
+    font-weight: bold;
+    color: #00ff88;
+}
+
+.count-label {
+    display: block;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 5px;
+}
+
+.processing-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+.processing-indicator {
+    background: rgba(255, 165, 0, 0.9);
+    padding: 15px 30px;
+    border-radius: 15px;
+    font-size: 16px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.error-indicator {
+    background: rgba(255, 68, 68, 0.9);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+}
+
+.debug-msg {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #333;
+    text-align: center;
+    font-family: monospace;
+}
+
+.video-controls {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.record-btn {
+    background: white;
+    color: #667eea;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.record-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.record-btn.recording {
+    background: #ff4444;
+    color: white;
+    animation: recording-pulse 2s infinite;
+}
+
+@keyframes recording-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 15px rgba(255, 68, 68, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 4px 30px rgba(255, 68, 68, 0.8);
+    }
+}

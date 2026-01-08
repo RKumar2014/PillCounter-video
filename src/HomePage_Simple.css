@@ -1,0 +1,366 @@
+/* HomePage_Simple.css */
+/* Styling for Feature #1: Quick Count Card */
+
+.simple-home-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.simple-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.logo-count {
+  color: #333;
+}
+
+.logo-rx {
+  color: #00d9a3;
+}
+
+.plan-badge {
+  background: #e8f9f4;
+  color: #00d9a3;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 20px 80px 20px; /* Extra bottom padding for nav */
+  max-width: 500px;
+  margin: 0 auto;
+  width: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.welcome-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 24px;
+  margin-top: 10px;
+}
+
+/* Quick Count Card - Large and Prominent */
+.quick-count-card-prominent {
+  width: 100%;
+  max-width: 350px;
+  min-height: 300px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+  border: none;
+  border-radius: 24px;
+  padding: 40px 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.quick-count-card-prominent:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 217, 163, 0.2);
+}
+
+.quick-count-card-prominent:active {
+  transform: translateY(-2px);
+}
+
+.card-content-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.card-title-large {
+  font-size: 36px;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 8px 0;
+}
+
+.card-subtitle-large {
+  font-size: 16px;
+  color: #666;
+  margin: 0 0 30px 0;
+}
+
+.pill-icon-large {
+  margin-top: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Camera Icon Overlay */
+.camera-icon-overlay {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #00d9a3 0%, #00b894 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 217, 163, 0.4);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 217, 163, 0.4);
+  }
+
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 217, 163, 0.6);
+  }
+}
+
+/* Instruction Text */
+.instruction-text {
+  margin-top: 30px;
+  font-size: 15px;
+  color: #666;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .welcome-text {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .quick-count-card-prominent {
+    min-height: 260px;
+    padding: 30px 20px;
+  }
+
+  .card-title-large {
+    font-size: 32px;
+  }
+
+  .card-subtitle-large {
+    font-size: 15px;
+  }
+
+  .pill-icon-large svg {
+    width: 80px;
+    height: 80px;
+  }
+
+  .section-title-small {
+    font-size: 13px;
+  }
+
+  .history-item-small {
+    width: 55px;
+    height: 55px;
+  }
+
+  .history-badge-small {
+    font-size: 8px;
+    padding: 1px 4px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .simple-home-page {
+    background: #1a1a1a;
+  }
+
+  .simple-header {
+    background: #2a2a2a;
+  }
+
+  .logo-count,
+  .welcome-text,
+  .card-title {
+    color: #e0e0e0;
+  }
+
+  .card-subtitle,
+  .instruction-text {
+    color: #aaa;
+  }
+
+  .quick-count-card {
+    background: linear-gradient(135deg, #2a2a2a 0%, #333 100%);
+  }
+}
+
+/* Touch feedback for mobile */
+@media (hover: none) {
+  .quick-count-card:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Recent History Section - Smaller Version */
+.recent-history-section-small {
+  width: 100%;
+  max-width: 350px;
+  margin-bottom: 20px;
+}
+
+.section-header-small {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.section-title-small {
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.view-more-small {
+  background: none;
+  border: none;
+  color: #00d9a3;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.history-grid-small {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.history-grid-small::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.history-item-small {
+  position: relative;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.history-item-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.history-badge-small {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  background: #00d9a3;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Bottom Navigation - Cleaner white band */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  padding-bottom: max(env(safe-area-inset-bottom), 8px);
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-item.active {
+  color: #00d9a3;
+}
+
+.nav-item:active {
+  transform: scale(0.95);
+}
+
+.nav-icon {
+  font-size: 20px;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 500;
+}
